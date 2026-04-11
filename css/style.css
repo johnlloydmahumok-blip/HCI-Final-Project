@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
 
 * {
   box-sizing: border-box;
@@ -7,14 +7,15 @@
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
   overflow-x: hidden;
+  color: #333;
 }
 
 nav {
   height: 80px;
-  background: #1a1a2e;
+  background: #0f172a;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -23,44 +24,38 @@ nav {
   width: 100%;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
 .logo-container {
   display: flex;
   align-items: center;
-  gap: 12px;
 }
 
 .logo {
-  width: 190px;
-  height: 70px;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
-}
-
-.logo-text {
-  color: #f4c542;
-  font-family: 'Playfair Display', serif;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -1px;
+  width: 180px;
+  height: auto;
+  max-height: 65px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
 }
 
 .nav-items a {
-  color: #ddd;
+  color: #e2e8f0;
   text-decoration: none;
   font-size: 1.05rem;
   font-weight: 500;
   padding: 0 1.8rem;
-  transition: color 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .nav-items a:hover {
   color: #f4c542;
+  transform: translateY(-2px);
 }
 
 .hero {
-  background: linear-gradient(135deg, #e9e3df 0%, #d4c9c0 100%);
+  background: linear-gradient(135deg, #f8f4f0 0%, #e6d9c9 100%);
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -73,7 +68,7 @@ nav {
   padding: 0 5%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  gap: 5rem;
   align-items: center;
 }
 
@@ -85,56 +80,59 @@ nav {
 
 .column-left h1 {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(2.8rem, 5vw, 4.5rem);
-  color: #1a1a2e;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  color: #0f172a;
   margin-bottom: 1.2rem;
-  line-height: 1.1;
+  line-height: 1.05;
+  font-weight: 700;
 }
 
 .column-left p {
-  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-  color: #333;
-  margin-bottom: 2.5rem;
-  max-width: 480px;
+  font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+  color: #475569;
+  margin-bottom: 2.8rem;
+  max-width: 500px;
 }
 
 .buttons {
   display: flex;
-  gap: 1.2rem;
+  gap: 1.4rem;
   flex-wrap: wrap;
 }
 
 button {
-  padding: 1rem 2.8rem;
+  padding: 1.05rem 2.8rem;
   font-size: 1.1rem;
   font-weight: 600;
   border: none;
   border-radius: 50px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   white-space: nowrap;
 }
 
 .btn-primary {
-  background: #1a1a2e;
+  background: #0f172a;
   color: #f4c542;
 }
 
 .btn-primary:hover {
   background: #f4c542;
-  color: #1a1a2e;
-  transform: translateY(-3px);
+  color: #0f172a;
+  transform: translateY(-4px);
+  box-shadow: 0 15px 25px rgba(15, 23, 42, 0.25);
 }
 
 .btn-secondary {
   background: transparent;
-  color: #1a1a2e;
-  border: 2px solid #1a1a2e;
+  color: #0f172a;
+  border: 2.5px solid #0f172a;
 }
 
 .btn-secondary:hover {
-  background: #1a1a2e;
+  background: #0f172a;
   color: #f4c542;
+  transform: translateY(-4px);
 }
 
 .column-right {
@@ -147,26 +145,28 @@ button {
   width: 100%;
   max-width: 520px;
   height: auto;
-  border-radius: 20px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  transition: transform 0.4s ease;
+  border-radius: 24px;
+  box-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.3);
+  transition: transform 0.5s ease;
 }
 
 .hero-image:hover {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
 .designer {
-  margin-top: 3rem;
-  font-size: 0.95rem;
-  color: #555;
+  margin-top: 3.5rem;
+  font-size: 0.98rem;
+  color: #64748b;
   font-style: italic;
 }
+
+/* ==================== RESPONSIVE ==================== */
 
 @media screen and (max-width: 968px) {
   .hero-container {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 4rem;
     text-align: center;
   }
   
@@ -179,17 +179,21 @@ button {
   }
   
   .hero-image {
-    max-width: 420px;
+    max-width: 450px;
   }
 }
 
 @media screen and (max-width: 480px) {
   nav {
-    padding: 0 5%;
     height: 70px;
+    padding: 0 5%;
   }
   
-  .logo-text {
-    font-size: 24px;
+  .logo {
+    width: 160px;
+  }
+  
+  .hero {
+    padding-top: 70px;
   }
 }
