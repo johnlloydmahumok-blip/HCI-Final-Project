@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediQueue - Admin Login</title>
+  <style>
+    :root {
+      --hospital-blue: #005eb8;
+      --accent: #00b894;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background:#f0f4f8; }
+
+    #loginScreen {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-container {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 16px;
+      box-shadow: 0 15px 35px rgba(0,94,184,0.15);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      color: var(--hospital-blue);
+      margin-bottom: 10px;
+    }
+
+    h2 { margin-bottom: 25px; color: #333; }
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    input:focus { border-color: var(--hospital-blue); outline: none; }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--hospital-blue);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    #dashboard { display: none; }
+  </style>
+</head>
+<body>
+
+  <div id="loginScreen">
+    <div class="login-container">
+      <div class="logo">MediQueue</div>
+      <h2>Admin Dashboard Login</h2>
+      
+      <input type="text" id="username" placeholder="Enter Username">
+      <input type="password" id="password" placeholder="Enter Password">
+      
+      <button class="btn" onclick="login()">Login</button>
+      
+      <p style="margin-top:20px; font-size:0.85rem; color:#777;">
+        Note: Default credentials are <strong>admin / admin123</strong><br>
+        (for demonstration purposes)
+      </p>
+    </div>
+  </div>
+
+  <div id="dashboard">
+    <header>
+      <nav style="max-width:1400px; margin:0 auto; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; background:white; box-shadow:0 4px 12px rgba(0,94,184,0.15);">
+        <div style="font-size:1.9rem; font-weight:bold; color:var(--hospital-blue);">MediQueue Admin</div>
+        <div>
+          <span style="margin-right:20px;">Welcome, <strong>Admin</strong></span>
+          <button onclick="logout()" style="padding:8px 18px; background:#d32f2f; color:white; border:none; border-radius:6px; cursor:pointer;">Logout</button>
+        </div>
+      </nav>
+    </header>
+
+    <div style="max-width:1400px; margin:30px auto; padding:0 20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h2>Patient Appointments Database</h2>
+        <p><strong>Total Patients: <span id="total">0</span></strong></p>
+      </div>
+
+      <table style="width:100%; border-collapse:collapse; background:white; box-shadow:0 10px 30px rgba(0,94,184,0.12); border-radius:12px; overflow:hidden;">
+        <thead>
+          <tr style="background:var(--hospital-blue); color:white;">
+            <th style="padding:16px;">Date</th>
+            <th>Time</th>
+            <th>Patient Name</th>
+            <th>Contact</th>
+            <th>Symptoms</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (username === "admin" && password === "admin123") {
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+        loadAppointments();
+      } else {
+        alert("❌ Incorrect username or password!");
+      }
+    }
+
+    function logout() {
+      if (confirm("Are you sure you want to logout?")) {
+        window.location.href = "index.html";
+      }
+    }
+
+    function loadAppointments() {
+      let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+      document.getElementById("total").textContent = appointments.length;
+
+      if (appointments.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:60px; color:#666;">No appointments yet. Book from the main page.</td></tr>`;
+        return;
+      }
+
+      appointments.forEach((app, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td style="padding:14px;">${app.date}</td>
+          <td><strong>${app.time}</strong></td>
+          <td><strong>${app.name}</strong></td>
+          <td>${app.contact}</td>
+          <td style="max-width:280px;">${app.symptoms}</td>
+          <td><span style="padding:6px 14px; border-radius:20px; font-weight:bold; background:${app.priority === 'URGENT' ? '#ffebee' : '#fff3e0'}; color:${app.priority === 'URGENT' ? '#d32f2f' : '#f57c00'}">${app.priority}</span></td>
+          <td><span style="padding:6px 14px; border-radius:20px; font-weight:bold; background:${app.status === 'Done' ? '#e8f5e9' : '#fff3e0'}; color:${app.status === 'Done' ? '#2e7d32' : '#f57c00'}">${app.status}</span></td>
+          <td>
+            <button onclick="markAsDone(${index})" style="padding:6px 12px; background:#2e7d32; color:white; border:none; border-radius:6px; cursor:pointer;">Mark as Done</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function markAsDone(index) {
+      let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+      appointments[index].status = "Done";
+      localStorage.setItem("appointments", JSON.stringify(appointments));
+      loadAppointments();
+    }
+
+    document.getElementById("password").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") login();
+    });
+  </script>
+</body>
+</html>
